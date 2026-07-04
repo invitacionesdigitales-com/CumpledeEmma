@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Emma - Aesthetic Marine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilo Base y Fondo Acuarela Limpio */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: #f4f7f9;
+            /* Degradado sutil que simula agua clara de acuarela */
+            background: radial-gradient(circle at 50% 30%, #ffffff 0%, #eef5f8 50%, #dce9f0 100%);
+            color: #1d1d1f; /* Gris oscuro Apple */
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Contenedor Principal Suave */
+        .tarjeta-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Tipografías Finas y Elegantes (Apple Aesthetic) */
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.2rem;
+            font-weight: 300;
+            color: #1a4263; /* Azul marino suave */
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 200;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #637b8f;
+            margin-bottom: 50px;
+        }
+
+        /* Contenedor invisible para el TickCounter en blanco */
+        .contenedor-reloj {
+            margin: 40px auto;
+            width: 100%;
+            max-width: 420px;
+            background: transparent;
+        }
+
+        /* Bloque de Información Limpio y Minimalista */
+        .bloque-info {
+            margin-top: 50px;
+            padding: 20px 10px;
+            position: relative;
+        }
+
+        .dato-item {
+            margin: 35px 0;
+        }
+
+        /* Etiquetas en mayúsculas finitas */
+        .dato-item span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8fa4b5;
+            margin-bottom: 8px;
+        }
+
+        /* Contenido principal fino */
+        .dato-item p {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #243e56;
+            letter-spacing: -0.5px;
+        }
+
+        .no-faltes {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: #4a769b;
+            margin-top: 60px;
+            animation: latidoSuave 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes latidoSuave {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.03); opacity: 1; }
+        }
+
+        /* ==========================================
+           ANIMACIONES: PLANTAS QUE SE MUEVEN Y TORTUGAS
+           ========================================== */
+        
+        .elemento-marino {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.65;
+        }
+
+        /* Algas / Hojas que se balancean sutilmente desde el fondo */
+        .alga-izquierda {
+            bottom: -20px;
+            left: -30px;
+            width: 140px;
+            transform-origin: bottom center;
+            animation: balanceoHoja 6s ease-in-out infinite alternate;
+        }
+
+        .alga-derecha {
+            bottom: -20px;
+            right: -30px;
+            width: 130px;
+            transform-origin: bottom center;
+            animation: balanceoHoja 8s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes balanceoHoja {
+            0% { transform: rotate(-3deg) scaleY(1); }
+            100% { transform: rotate(4deg) scaleY(1.02); }
+        }
+
+        /* Tortugas en tonos celestes acuarela cruzando el fondo */
+        .tortuga-animada {
+            width: 70px;
+            opacity: 0.45;
+        }
+
+        .t1 {
+            top: 22%;
+            animation: nadarIzquierda A 24s linear infinite;
+        }
+
+        .t2 {
+            top: 65%;
+            animation: nadarDerecha A 28s linear infinite;
+        }
+
+        @keyframes nadarIzquierda A {
+            0% { right: -90px; transform: scaleX(1) rotate(5deg); }
+            50% { transform: scaleX(1) rotate(-5deg); }
+            100% { right: 110%; transform: scaleX(1) rotate(5deg); }
+        }
+
+        @keyframes nadarDerecha A {
+            0% { left: -90px; transform: scaleX(-1) rotate(-5deg); }
+            50% { transform: scaleX(-1) rotate(5deg); }
+            100% { left: 110%; transform: scaleX(-1) rotate(-5deg); }
+        }
+
+        /* Burbujas hiper sutiles transparentes */
+        .burbuja-fina {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(143, 164, 181, 0.2);
+            border-radius: 50%;
+            bottom: -30px;
+            animation: flotarUp 15s infinite linear;
+            z-index: 2;
+        }
+
+        @keyframes flotarUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) translateX(30px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="elemento-marino alga-izquierda" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20,200 Q40,130 25,80 Q15,40 35,0 Q45,40 35,80 Q50,130 30,200 Z" fill="#7ba3a8" opacity="0.4"/>
+        <path d="M50,200 Q30,140 45,90 Q55,50 40,10 Q60,50 55,90 Q40,140 60,200 Z" fill="#9bbec3" opacity="0.3"/>
+    </svg>
+
+    <svg class="elemento-marino alga-derecha" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80,200 Q60,130 75,80 Q85,40 65,0 Q55,40 65,80 Q50,130 70,200 Z" fill="#7ba3a8" opacity="0.4"/>
+        <path d="M40,200 Q60,140 45,90 Q35,50 50,10 Q20,50 35,90 Q50,140 30,200 Z" fill="#a4c2c7" opacity="0.3"/>
+    </svg>
+
+    <svg class="elemento-marino tortuga-animada t1" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40,20 Q55,5 70,20 Q85,25 80,45 Q70,65 45,60 Q25,55 25,40 Z" fill="#527993" opacity="0.5"/>
+        <path d="M75,25 Q90,20 92,32 Q85,42 75,35 M30,52 Q18,65 24,70 M65,56 Q72,72 80,68" fill="none" stroke="#527993" stroke-width="2" opacity="0.5"/>
+    </svg>
+
+    <svg class="elemento-marino tortuga-animada t2" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40,20 Q55,5 70,20 Q85,25 80,45 Q70,65 45,60 Q25,55 25,40 Z" fill="#6ba4b8" opacity="0.4"/>
+    </svg>
+
+    <div class="burbuja-fina" style="width: 12px; height: 12px; left: 15%; animation-duration: 12s;"></div>
+    <div class="burbuja-fina" style="width: 18px; height: 18px; left: 45%; animation-duration: 18s; animation-delay: 3s;"></div>
+    <div class="burbuja-fina" style="width: 10px; height: 10px; left: 75%; animation-duration: 14s; animation-delay: 1s;"></div>
+
+    <div class="tarjeta-container">
+        <h1>Cumpleaños de Emma</h1>
+        <div class="subtitulo">Te invito a festejar</div>
+
+        <div class="contenedor-reloj">
+            <script>(function(d, s, id) { var js, pjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//www.tickcounter.com/static/js/loader.js"; pjs.parentNode.insertBefore(js, pjs); }(document, "script", "tickcounter-sdk"));</script>
+            <a data-type="countdown" data-id="10768535" class="tickcounter" style="display:block; left:0; width:100%; height:0; position:relative; padding-bottom:25%; margin:0 auto;" title="cuanto falta" href="//www.tickcounter.com/">cuanto falta</a>
+        </div>
+
+        <div class="bloque-info">
+            <div class="dato-item">
+                <span>¿Cuándo?</span>
+                <p>Sábado, 26 de Septiembre</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Horario</span>
+                <p>13:00 a 16:00 hs</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Lugar</span>
+                <p>El Tala 266</p>
+            </div>
+
+            <div class="no-faltes">¡No faltes!</div>
+        </div>
+    </div>
+
+</body>
+</html>
